@@ -132,6 +132,7 @@ function createCalculator() {
   }
 
   function pressBackspace() {
+    if (finalResult !== null) return;
     digits = digits.slice(0, -1);
     history = history.slice(0, -1)
   }
