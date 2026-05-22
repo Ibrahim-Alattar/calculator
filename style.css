@@ -1,0 +1,172 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #1c1c1e;
+  --bg-calc: #2c2c2e;
+  --bg-display: #1c1c1e;
+  --bg-btn: #3a3a3c;
+  --bg-btn-op: #ff9f0a;
+  --bg-btn-clear: #636366;
+  --bg-btn-hover: #4a4a4c;
+  --bg-btn-op-hover: #e08e09;
+  --text-primary: #ffffff;
+  --text-operator: #ffffff;
+  --text-display: #ffffff;
+  --text-muted: #8e8e93;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg-page: #f2f2f7;
+  --bg-calc: #ffffff;
+  --bg-display: #f2f2f7;
+  --bg-btn: #e5e5ea;
+  --bg-btn-op: #ff9f0a;
+  --bg-btn-clear: #aeaeb2;
+  --bg-btn-hover: #d1d1d6;
+  --bg-btn-op-hover: #e08e09;
+  --text-primary: #1c1c1e;
+  --text-operator: #ffffff;
+  --text-display: #1c1c1e;
+  --text-muted: #6c6c70;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-page);
+  font-family: -apple-system, 'SF Pro Display', sans-serif;
+  transition: background 0.3s;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.2);
+}
+
+.calculator {
+  background: var(--bg-calc);
+  border-radius: 24px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.display {
+  background: var(--bg-display);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  transition: background 0.3s;
+}
+
+.display-expression {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  min-height: 1.2em;
+  word-break: break-all;
+}
+
+.display-current {
+  color: var(--text-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  word-break: break-all;
+  transition: color 0.3s;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  background: var(--bg-btn);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  font-size: 1.3rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background: var(--bg-btn-hover);
+}
+
+.btn:active {
+  transform: scale(0.92);
+}
+
+.btn-operator {
+  background: var(--bg-btn-op);
+  color: var(--text-operator);
+}
+
+.btn-operator:hover {
+  background: var(--bg-btn-op-hover);
+}
+
+.btn-clear {
+  background: var(--bg-btn-clear);
+  color: var(--text-primary);
+}
+
+.btn-clear:hover {
+  background: var(--bg-btn-hover);
+}
+
+.btn-equals {
+  background: var(--bg-btn-op);
+  color: var(--text-operator);
+  grid-row: span 2;
+  aspect-ratio: unset;
+  border-radius: 40px;
+}
+
+.btn-equals:hover {
+  background: var(--bg-btn-op-hover);
+}
+
+.btn-zero {
+  grid-column: span 2;
+  aspect-ratio: unset;
+  border-radius: 40px;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
